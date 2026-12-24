@@ -4,6 +4,10 @@ A cosy 3D lane-battle card game for two friends, played in the browser. Silly cr
 
 It is plain HTML, CSS and JavaScript: no build step and no server of your own. All art, models, sounds, names and text are made by the game's own code. The only outside files are two libraries from jsDelivr, pinned to exact versions: Three.js 0.170.0 and PeerJS 1.5.5.
 
+## Play now
+
+https://amersalar.github.io/cards-and-wars/
+
 ## How to play
 
 The quickest way to learn is **How to Play → Start the lesson**, a short guided match. The same screen has the full rules.
@@ -43,54 +47,3 @@ The original rules left some cases open. These are the answers, and the in-game 
 - **The host must be someone you trust.** The host's browser holds the whole match, including both hands and decks, so a host with technical skill could look. The guest is never sent the host's hand, the order of either deck or the random seed.
 
 The free PeerJS server introduces the two browsers. After that they talk directly, which means each can learn the other's IP address.
-
-## Add a TURN server
-
-Some networks (often mobile data, schools and offices) block direct connections. If you both see "The connection could not be made", a TURN server can relay the traffic.
-
-1. Get TURN details from a provider, or run your own with [coturn](https://github.com/coturn/coturn).
-2. Open `js/config.js` and find `ICE_SERVERS`. It contains a commented example.
-3. Add your server:
-
-   ```js
-   { urls: 'turn:turn.example.com:3478', username: 'your-name', credential: 'your-password' },
-   ```
-
-4. Publish the change. Both players must reload.
-
-Anyone can read these details in the page's code, so use a provider that lets you limit usage or issue short-lived passwords.
-
-## Run it on your computer
-
-Browsers do not load JavaScript modules from `file://`, so use any small web server in this folder:
-
-```sh
-python3 -m http.server 8000
-```
-
-Then open `http://localhost:8000/`. An internet connection is needed for the two libraries.
-
-## Tests
-
-These need Node.js 20 or newer. There is nothing to install.
-
-```sh
-npm test                    # rules, all 100 card effects, bot and network messages
-npm run balance             # 500 bot matches, with win rates for each deck
-```
-
-## Where things are
-
-| Folder         | What it does                                               |
-| -------------- | ---------------------------------------------------------- |
-| `js/engine/`   | The rules. No graphics and no network.                     |
-| `js/data/`     | Cards, heroes, landscapes and ready-made decks             |
-| `js/ai/`       | The bot. It sees only what a player in its seat could see. |
-| `js/net/`      | Host, guest, message checks and practice sessions          |
-| `js/render/`   | The 3D table, creatures, card faces and effects            |
-| `js/ui/`       | Screens, match controls, lesson and action log             |
-| `js/audio/`    | Generated music and sound effects                          |
-| `js/config.js` | Connection settings                                        |
-| `tests/`       | Automatic tests                                            |
-
-To add or change a card, edit `js/data/cards.js`. A card's text is written from its effects, so the two always agree. If you change the network messages, raise `PROTOCOL` in `js/config.js`.
