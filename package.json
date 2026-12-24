@@ -1,0 +1,11 @@
+{
+  "name": "cards-and-wars",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A cosy 3D lane-battle card game. No build step: this file only marks the code as ES modules for the Node tests.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "balance": "node tests/balance.js"
+  }
+}
