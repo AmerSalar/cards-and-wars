@@ -31,26 +31,6 @@ The original rules left some cases open. These are the answers, and the in-game 
 - If both players reach 0 at the same moment, the match is a draw.
 - With more than 8 cards at the end of a turn, the player chooses what to discard.
 
-## Put it on GitHub Pages
-
-1. Make a new **public** repository on GitHub, for example `cards-and-wars`.
-2. Upload everything in this folder, keeping the folders as they are. `index.html` must be at the top level. You can use **Add file → Upload files** on the website, or:
-
-   ```sh
-   git init
-   git add .
-   git commit -m "Cards and Wars"
-   git branch -M main
-   git remote add origin https://github.com/YOUR-NAME/cards-and-wars.git
-   git push -u origin main
-   ```
-
-3. In the repository, open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**, then branch `main` and folder `/ (root)`. Press **Save**.
-5. Wait a minute or two. The game is at `https://YOUR-NAME.github.io/cards-and-wars/`.
-
-All paths are relative, so any repository name works.
-
 ## Play with a friend
 
 1. Both open the same web address.
@@ -101,16 +81,16 @@ npm run balance             # 500 bot matches, with win rates for each deck
 
 ## Where things are
 
-| Folder | What it does |
-| --- | --- |
-| `js/engine/` | The rules. No graphics and no network. |
-| `js/data/` | Cards, heroes, landscapes and ready-made decks |
-| `js/ai/` | The bot. It sees only what a player in its seat could see. |
-| `js/net/` | Host, guest, message checks and practice sessions |
-| `js/render/` | The 3D table, creatures, card faces and effects |
-| `js/ui/` | Screens, match controls, lesson and action log |
-| `js/audio/` | Generated music and sound effects |
-| `js/config.js` | Connection settings |
-| `tests/` | Automatic tests |
+| Folder         | What it does                                               |
+| -------------- | ---------------------------------------------------------- |
+| `js/engine/`   | The rules. No graphics and no network.                     |
+| `js/data/`     | Cards, heroes, landscapes and ready-made decks             |
+| `js/ai/`       | The bot. It sees only what a player in its seat could see. |
+| `js/net/`      | Host, guest, message checks and practice sessions          |
+| `js/render/`   | The 3D table, creatures, card faces and effects            |
+| `js/ui/`       | Screens, match controls, lesson and action log             |
+| `js/audio/`    | Generated music and sound effects                          |
+| `js/config.js` | Connection settings                                        |
+| `tests/`       | Automatic tests                                            |
 
 To add or change a card, edit `js/data/cards.js`. A card's text is written from its effects, so the two always agree. If you change the network messages, raise `PROTOCOL` in `js/config.js`.
